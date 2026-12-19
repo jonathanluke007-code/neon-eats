@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON EATS – The World's Most Iconic Foods</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12062a;--bg2:#1c0a40;--pink:#ff2e93;--cyan:#00e5ff;--orange:#ff8a3d;--violet:#7b2cff;--text:#f4eaff;--mute:#b9a6d9}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.7 Outfit,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.logo{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.1}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 5vw;background:rgba(18,6,42,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,46,147,.5);box-shadow:0 0 24px rgba(255,46,147,.25)}
+.logo{font-size:1.5rem;color:var(--pink);text-shadow:0 0 8px var(--pink),0 0 22px var(--pink)}.logo span{color:var(--cyan);text-shadow:0 0 8px var(--cyan),0 0 22px var(--cyan)}
+nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap;padding:0}
+nav a{padding:8px 14px;border-radius:6px;color:var(--mute);transition:.2s}nav a:hover,nav a.on{color:#fff;background:rgba(0,229,255,.12);box-shadow:inset 0 -2px var(--cyan)}
+.hero{position:relative;overflow:hidden;min-height:88vh;display:grid;place-items:center;text-align:center;padding:80px 5vw 160px;background:linear-gradient(#12062a 0%,#4a0f6e 38%,#ff2e93 72%,#ff8a3d 100%)}
+.sun{position:absolute;bottom:90px;left:50%;width:min(520px,80vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#ffe45e,#ff8a3d 45%,#ff2e93);box-shadow:0 0 90px rgba(255,138,61,.7);-webkit-mask:repeating-linear-gradient(#000 0 62%,transparent 62% 66%,#000 66% 76%,transparent 76% 80%,#000 80% 88%,transparent 88% 92%,#000 92%);mask:linear-gradient(#000 55%,transparent 55%)}
+.grid-floor{position:absolute;left:0;right:0;bottom:0;height:130px;background:#12062a;border-top:2px solid var(--cyan);box-shadow:0 -4px 30px var(--cyan);background-image:linear-gradient(rgba(0,229,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.35) 1px,transparent 1px);background-size:60px 26px}
+.hero>div{position:relative;z-index:2;max-width:900px}
+.hero h1{font-size:clamp(2.6rem,9vw,6.5rem);color:#fff;text-shadow:0 0 10px var(--pink),0 0 30px var(--pink),0 0 60px var(--violet);animation:flick 5s infinite}
+.hero p{font-size:1.25rem;margin:22px auto 32px;max-width:640px;text-shadow:0 2px 12px #000}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.6}94%{opacity:1}96%{opacity:.7}}
+.btn{display:inline-block;font-family:Bungee;padding:14px 30px;border-radius:6px;background:var(--cyan);color:#12062a;box-shadow:0 0 22px var(--cyan);transition:.2s;cursor:pointer;border:0;font-size:1rem}.btn:hover{transform:translateY(-3px);box-shadow:0 0 38px var(--cyan)}
+.btn.alt{background:transparent;color:#fff;border:2px solid var(--pink);box-shadow:0 0 18px var(--pink);margin-left:10px}
+.wrap{max-width:1180px;margin:auto;padding:80px 5vw}
+.title{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:12px;color:#fff;text-shadow:0 0 14px var(--violet)}.sub{color:var(--mute);max-width:700px;margin-bottom:44px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;background:var(--bg2);border-top:1px solid var(--violet);border-bottom:1px solid var(--violet)}
+.stats div{padding:34px 20px;text-align:center}.stats b{display:block;font:2.4rem Bungee;color:var(--cyan);text-shadow:0 0 14px var(--cyan)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+.card{background:var(--bg2);border:1px solid rgba(123,44,255,.6);border-radius:14px;overflow:hidden;transition:.25s;display:block}
+.card:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 0 30px rgba(255,46,147,.55)}
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--violet),var(--pink),var(--orange));display:grid;place-items:center;font-size:4rem;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .in{padding:22px}.card h3{font-size:1.4rem;color:var(--cyan);margin-bottom:6px}.card p{color:var(--mute);font-size:.98rem}
+.tag{display:inline-block;margin-top:12px;padding:3px 12px;border:1px solid var(--pink);border-radius:20px;font-size:.85rem;color:var(--pink)}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start}
+.detail .ph{border-radius:16px;border:2px solid var(--cyan);box-shadow:0 0 36px rgba(0,229,255,.5);position:sticky;top:90px;aspect-ratio:1}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0}
+.facts div{background:var(--bg2);border-left:3px solid var(--pink);padding:14px 16px;border-radius:6px}.facts small{display:block;color:var(--mute)}.facts b{color:#fff}
+h2.s{font-size:1.5rem;color:var(--pink);margin:34px 0 12px;text-shadow:0 0 12px rgba(255,46,147,.6)}
+.detail ul{padding-left:20px}.detail li{margin-bottom:8px}
+.tl{position:relative;border-left:2px solid var(--cyan);margin-left:12px;padding-left:34px;box-shadow:-6px 0 20px -10px var(--cyan)}
+.tl div{position:relative;margin-bottom:34px}.tl div:before{content:"";position:absolute;left:-43px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.tl b{font-family:Bungee;color:var(--orange);font-size:1.2rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.box{background:var(--bg2);border:1px solid var(--violet);border-radius:14px;padding:28px}.box h3{color:var(--cyan);margin-bottom:10px}
+input,textarea{width:100%;padding:13px;margin:8px 0 16px;background:#12062a;border:1px solid var(--violet);border-radius:8px;color:#fff;font:inherit}
+footer{text-align:center;padding:40px 5vw;color:var(--mute);border-top:1px solid rgba(255,46,147,.5);box-shadow:0 -10px 40px -20px var(--pink)}
+.back{color:var(--cyan);display:inline-block;margin-bottom:24px}
+@media(max-width:820px){.detail{grid-template-columns:1fr}.detail .ph{position:static}.hero .btn.alt{margin:14px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><a class="logo" href="#/">NEON<span>EATS</span></a><ul id="menu"></ul></nav>
+<main id="app"></main>
+<footer>© 2026 Neon Eats · Eat boldly. Travel through taste.</footer>
+<script>
+const W=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+f+"?width=1000";
+const F=[
+{id:"pizza",n:"Pizza",e:"🍕",img:W("Eq_it-na_pizza-margherita_sep2005_sml.jpg"),o:"Naples, Italy",t:"Italian · Baked",s:"A wood-fired flatbread topped with tomato and mozzarella, born in the streets of Naples.",
+facts:[["Origin","Naples, Italy"],["Famous style","Margherita, 1889"],["Bake time","60–90 seconds at 485°C"],["Heritage","UNESCO list, 2017 (Neapolitan pizzaiuolo art)"]],
+h:[["Antiquity","Flatbreads with toppings were eaten across the Mediterranean, including by Greeks and Romans."],["1700s","Naples' working poor eat tomato-topped flatbread as cheap, quick street food."],["1889","Baker Raffaele Esposito is said to have made a pizza in the colours of the Italian flag for Queen Margherita."],["1900s","Italian emigrants bring pizza to New York and Chicago, where new styles emerge."],["Today","Pizza is one of the most eaten foods on Earth, with hundreds of regional styles."]],
+v:["Neapolitan: soft, charred, thin centre","New York: large, foldable slices","Chicago deep-dish: tall, baked in a pan","Roman al taglio: sold by weight in rectangles"],
+d:"Real Neapolitan dough uses only flour, water, salt and yeast, rested for many hours. Tomatoes such as San Marzano and fresh mozzarella are classic. Traditional rules say it should be hand-stretched, never rolled."},
+{id:"sushi",n:"Sushi",e:"🍣",img:W("Sushi_platter.jpg"),o:"Japan (roots in Southeast Asia)",t:"Japanese · Raw / Rice",s:"Vinegared rice paired with fish, vegetables or egg, refined over centuries into an art form.",
+facts:[["Origin","Japan, from older Asian fermentation methods"],["Key ingredient","Seasoned short-grain rice"],["Eaten with","Soy sauce, wasabi, pickled ginger"],["Training","Traditional chefs apprentice for years"]],
+h:[["Ancient times","Fish was preserved in fermented rice in Southeast Asia and spread to Japan."],["1600s–1700s","Vinegar replaced long fermentation, making the dish quicker to prepare."],["1820s","Edo (Tokyo) street stalls serve hand-pressed nigiri as fast food."],["1960s–70s","Sushi spreads worldwide; the California roll appears in North America."],["Today","Sushi restaurants exist in nearly every major city on Earth."]],
+v:["Nigiri: fish over pressed rice","Maki: rolled in seaweed","Sashimi: sliced fish without rice","Temaki: hand-rolled cone"],
+d:"Sushi means 'sour-tasting', referring to the vinegared rice rather than the fish. Not all sushi contains raw fish. Freshness, rice temperature and knife skill define quality."},
+{id:"burger",n:"Burger",e:"🍔",img:W("RedDot_Burger.jpg"),o:"United States (German roots)",t:"American · Grilled",s:"A ground-meat patty in a bun, the defining fast food of the modern age.",
+facts:[["Origin","United States, 1800s–early 1900s"],["Name from","Hamburg, Germany"],["Core parts","Patty, bun, toppings, sauce"],["National day","US National Hamburger Month: May"]],
+h:[["1800s","German immigrants bring minced 'Hamburg steak' to American ports."],["1900s","The patty-in-a-bun format appears at fairs and lunch counters; exact inventor is disputed."],["1921","White Castle opens in Kansas, helping standardise the hamburger."],["1948–1955","McDonald's and Burger King grow into global chains."],["Today","Gourmet, plant-based and regional burgers appear everywhere."]],
+v:["Cheeseburger","Smash burger: pressed thin on a hot griddle","Plant-based burger","Slider: small, bite-sized"],
+d:"Despite its name, a hamburger contains no ham. Its name comes from the German city Hamburg. Fat ratio in the beef, often around 20%, is the key to juiciness."},
+{id:"tacos",n:"Tacos",e:"🌮",img:W("001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"),o:"Mexico",t:"Mexican · Street food",s:"Warm tortillas folded around meats, salsa and herbs: Mexico's street-food heart.",
+facts:[["Origin","Mexico"],["Base","Corn or wheat tortilla"],["Famous style","Al pastor"],["Heritage","Mexican cuisine on UNESCO list, 2010"]],
+h:[["Pre-Columbian","Indigenous peoples of the Valley of Mexico ate tortillas with fish, beans and herbs."],["1800s","Silver miners' wrapped snacks are one proposed origin of the word 'taco'."],["1930s","Lebanese immigrants in Mexico influence shawarma, leading to al pastor."],["1960s+","Tacos spread across the US, becoming a staple."],["Today","Taco culture is global, from food trucks to fine dining."]],
+v:["Al pastor: spit-roasted pork with pineapple","Carnitas: slow-cooked pork","Carne asada: grilled beef","Baja: crispy fish with cabbage"],
+d:"Authentic tacos are small, served on soft corn tortillas, and topped simply with onion, cilantro and salsa. Corn is nixtamalised, soaked in lime, to unlock nutrition and flavour."},
+{id:"ramen",n:"Ramen",e:"🍜",img:W("Shoyu_ramen,_at_Kasukabe_Station_(2014.05.05)_1.jpg"),o:"Japan (Chinese influence)",t:"Japanese · Noodle soup",s:"Wheat noodles in rich broth, a bowl of comfort that became a worldwide obsession.",
+facts:[["Origin","Japan, early 1900s"],["Broths","Shoyu, miso, shio, tonkotsu"],["Noodles","Wheat with kansui (alkaline water)"],["Museum","Shin-Yokohama Ramen Museum"]],
+h:[["Late 1800s","Chinese noodle dishes appear in Japanese port cities like Yokohama."],["1910","Early ramen shop Rairaiken opens in Tokyo's Asakusa."],["1958","Momofuku Ando invents instant noodles."],["1980s–90s","Regional ramen booms; ramen becomes a national obsession."],["Today","Ramen shops operate in cities around the world."]],
+v:["Tonkotsu: creamy pork-bone broth","Shoyu: soy-sauce broth","Miso: from Hokkaido","Tsukemen: dipping noodles"],
+d:"Great ramen balances four parts: broth, tare (seasoning), noodles and toppings such as chashu pork, soft egg and scallions. Tonkotsu broth can simmer for more than twelve hours."},
+{id:"biryani",n:"Biryani",e:"🍛",img:W("Hyderabadi_Chicken_Dum_Biryani.jpg"),o:"South Asia",t:"South Asian · Rice",s:"Fragrant layered rice with spiced meat, cooked slowly and loved from Dhaka to Hyderabad.",
+facts:[["Origin","South Asia, Mughal-era kitchens"],["Method","Dum: sealed slow cooking"],["Spices","Saffron, cardamom, cloves, cinnamon"],["Famous in","Hyderabad, Lucknow, Kolkata, Dhaka"]],
+h:[["Origins","Rice-and-meat dishes of Persia and India blend in the Mughal courts."],["1500s–1600s","Royal kitchens refine layered dum cooking."],["1700s","Regional schools emerge, such as Hyderabadi and Awadhi."],["1900s","Biryani becomes a festive and street-food favourite across the region."],["Today","Biryani is among the most ordered dishes in South Asia and its diaspora."]],
+v:["Kacchi: raw marinated meat cooked with rice","Pakki: pre-cooked meat layered with rice","Dhakai: Dhaka style, aromatic and mild","Vegetable biryani"],
+d:"The dum method seals the pot with dough so steam stays in and flavours fuse. Long-grain basmati, fried onions and saffron milk give biryani its aroma and golden streaks."}];
+const $=s=>document.querySelector(s),app=$("#app");
+const nav=[["#/","Home"],["#/menu","Foods"],["#/history","History"],["#/about","About"],["#/contact","Contact"]];
+const img=f=>`<div class="ph"><span>${f.e}</span><img src="${f.img}" alt="${f.n}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>`;
+const card=f=>`<a class="card" href="#/food/${f.id}">${img(f)}<div class="in"><h3>${f.n}</h3><p>${f.s}</p><span class="tag">${f.t}</span></div></a>`;
+const P={
+home:()=>`<section class="hero"><div class="sun"></div><div class="grid-floor"></div><div><h1>Taste the neon</h1><p>Six legendary dishes. Their origins, their history, and how to eat them right.</p><a class="btn" href="#/menu">Explore foods</a><a class="btn alt" href="#/history">Read the history</a></div></section>
+<div class="stats"><div><b>6</b>Iconic foods</div><div><b>5</b>Countries of origin</div><div><b>2,000+</b>Years of history</div><div><b>100%</b>Taste</div></div>
+<section class="wrap"><h2 class="title">Tonight's lineup</h2><p class="sub">Choose a dish to see its story, regional styles and key facts.</p><div class="cards">${F.map(card).join("")}</div></section>`,
+menu:()=>`<section class="wrap"><h2 class="title">All foods</h2><p class="sub">Every dish includes origin, history, variations and a closer look.</p><div class="cards">${F.map(card).join("")}</div></section>`,
+food:id=>{const f=F.find(x=>x.id==id);if(!f)return P.nf();return `<section class="wrap"><a class="back" href="#/menu">← All foods</a><div class="detail">${img(f)}<div><h1 class="title">${f.n}</h1><p>${f.s}</p><div class="facts">${f.facts.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join("")}</div>
+<h2 class="s">A closer look</h2><p>${f.d}</p><h2 class="s">Popular styles</h2><ul>${f.v.map(x=>`<li>${x}</li>`).join("")}</ul><h2 class="s">History</h2><div class="tl">${f.h.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div></div></div></section>`},
+history:()=>`<section class="wrap"><h2 class="title">Food history</h2><p class="sub">How six dishes crossed borders and became global favourites.</p>${F.map(f=>`<h2 class="s">${f.e} ${f.n}</h2><div class="tl">${f.h.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div>`).join("")}</section>`,
+about:()=>`<section class="wrap"><h2 class="title">About Neon Eats</h2><p class="sub">A guide to the dishes that shaped how the world eats.</p><div class="two"><div class="box"><h3>Our mission</h3><p>Make food history easy and exciting to explore, one dish at a time.</p></div><div class="box"><h3>How to use it</h3><p>Browse the foods page, open any dish, and read its facts, styles and timeline.</p></div><div class="box"><h3>A note on accuracy</h3><p>Dates and origins of many dishes are debated. Where stories are disputed, we say so.</p></div></div></section>`,
+contact:()=>`<section class="wrap" style="max-width:700px"><h2 class="title">Contact</h2><p class="sub">Suggest a dish or send feedback.</p><div class="box"><label>Name<input id="cn"></label><label>Message<textarea id="cm" rows="5"></textarea></label><button class="btn" id="send">Send message</button><p id="ok" style="margin-top:14px;color:var(--cyan)"></p></div></section>`,
+nf:()=>`<section class="wrap"><h2 class="title">Page not found</h2><p class="sub">That page doesn't exist. Go back to the foods page.</p><a class="btn" href="#/menu">View foods</a></section>`};
+function route(){const h=location.hash||"#/",p=h.split("/");let k=p[1]||"home";
+ app.innerHTML=k=="food"?P.food(p[2]):(P[k]?P[k]():P.nf());
+ $("#menu").innerHTML=nav.map(n=>`<li><a href="${n[0]}" class="${h==n[0]||(n[0]=="#/menu"&&k=="food")?"on":""}">${n[1]}</a></li>`).join("");
+ window.scrollTo(0,0);const b=$("#send");if(b)b.onclick=()=>{$("#ok").textContent=$("#cn").value&&$("#cm").value?"Thanks, your message is ready to send.":"Please enter your name and a message."};}
+addEventListener("hashchange",route);route();
+</script></body></html>
